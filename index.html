@@ -4,1004 +4,1078 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="color-scheme" content="light">
+    <meta name="description" content="Manuela Cortés Granados — Senior Software Engineer, pianist and citizen oversight advocate. Compact index of documents, Christianity information system, bilingual reflection and directory.">
     <title>Manuela Cortés Granados | Index</title>
     <style>
+        /* ============================================================
+           MCG personal index — compact, colour-coded sections
+           Palette: one hue per section, shared neutral canvas.
+           ============================================================ */
+
         :root {
-            --canvas: #faf9f7;
+            --canvas: #f6f5f2;
             --surface: #ffffff;
-            --ink: #14181f;
-            --ink-soft: #3c434e;
-            --muted: #5f6774;
-            --line: #e5e1da;
-            --line-strong: #d6d1c8;
-            --accent: #1c3f5e;
-            --accent-ink: #142e45;
-            --accent-soft: #f1f4f7;
-            --rose: #9c4a63;
-            --rose-soft: #fbf5f7;
-            --radius: 12px;
-            --sidebar-width: 196px;
+            --ink: #12161d;
+            --ink-soft: #3a424e;
+            --muted: #656d7a;
+            --line: #e3dfd7;
+            --line-soft: #efebe4;
+
+            --font-body: "Segoe UI", system-ui, -apple-system, Tahoma, Verdana, sans-serif;
+            --font-display: "Iowan Old Style", "Palatino Linotype", Georgia, "Times New Roman", serif;
+            --font-mono: "Cascadia Mono", Consolas, "SF Mono", ui-monospace, monospace;
+
+            --radius: 10px;
+            --rail: 190px;
+
+            /* section hues */
+            --s1: #1d3a5f;
+            --s1-soft: #eef2f9;
+            --s2: #8d3b58;
+            --s2-soft: #fbf1f5;
+            --s3: #4b3f7c;
+            --s3-soft: #f3f1fb;
+            --s4: #8a5a1c;
+            --s4-soft: #fbf5ea;
+            --s5: #17685c;
+            --s5-soft: #edf6f4;
+            --s6: #33465c;
+            --s6-soft: #eff3f8;
         }
 
-        * {
-            box-sizing: border-box;
-        }
+        * { box-sizing: border-box; }
 
-        html {
-            scroll-behavior: smooth;
-        }
+        html { scroll-behavior: smooth; }
 
         body {
             margin: 0;
-            font-family: "Segoe UI", system-ui, -apple-system, Tahoma, Geneva, Verdana, sans-serif;
+            font-family: var(--font-body);
             font-size: 16px;
-            line-height: 1.62;
+            line-height: 1.5;
             color: var(--ink);
             background: var(--canvas);
             -webkit-font-smoothing: antialiased;
             overflow-x: clip;
         }
 
-        a {
-            color: var(--accent);
-            text-decoration: none;
-            transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
-        }
-
-        a:hover {
-            color: var(--accent-ink);
-            text-decoration: underline;
-            text-underline-offset: 3px;
-        }
-
-        a:focus-visible,
-        select:focus-visible {
-            outline: 2px solid var(--accent);
+        a { color: inherit; text-decoration: none; }
+        a:hover { text-decoration: underline; text-underline-offset: 3px; }
+        a:focus-visible, summary:focus-visible, select:focus-visible {
+            outline: 2px solid var(--ink);
             outline-offset: 2px;
+            border-radius: 4px;
         }
 
-        img {
-            display: block;
-            max-width: 100%;
-        }
+        p { margin: 0 0 0.5rem; }
+        p:last-child { margin-bottom: 0; }
+        ul { margin: 0; padding: 0; list-style: none; }
+        img { display: block; max-width: 100%; }
 
-        h1,
-        h2,
-        h3,
-        h4 {
-            margin: 0;
-            font-weight: 600;
-            letter-spacing: -0.01em;
-            line-height: 1.25;
-        }
+        /* ---------- shell ---------- */
 
-        p {
-            margin: 0 0 0.45rem;
-        }
-
-        p:last-child {
-            margin-bottom: 0;
-        }
-
-        p,
-        li,
-        h1,
-        h2,
-        h3 {
-            overflow-wrap: break-word;
-        }
-
-        .cis-panel p,
-        .cis-panel strong,
-        .message-body,
-        .banner-summary-text,
-        .directory-grid a {
-            overflow-wrap: anywhere;
-            word-break: break-word;
-        }
-
-        ul {
-            margin: 0;
-            padding-left: 0.6rem;
-        }
-
-        .page-shell {
-            width: min(1880px, 100%);
+        .shell {
+            width: min(1280px, 100%);
             margin: 0 auto;
-            padding: 0.6rem 0.45rem 1.5rem;
+            padding: 0.3rem 0.25rem 1rem;
             display: grid;
-            grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
-            gap: 1rem;
+            grid-template-columns: var(--rail) minmax(0, 1fr);
+            gap: 0.5rem;
             align-items: start;
         }
 
-        /* ---------- left menu ---------- */
+        /* ---------- left rail ---------- */
 
-        .sidebar {
+        .rail {
             position: sticky;
-            top: 0.6rem;
-            min-width: 0;
+            top: 0.7rem;
+            display: grid;
+            gap: 0.55rem;
+            font-size: 0.84rem;
         }
 
-        .sidebar-card {
-            min-width: 0;
+        .rail-top {
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            background: var(--surface);
+            padding: 0.7rem 0.75rem 0.65rem;
+            border-top: 3px solid var(--s1);
         }
 
-        .sidebar-card + .sidebar-card {
-            margin-top: 0.9rem;
-        }
-
-        .sidebar-card--applications {
-            padding-left: 0.5rem;
-            border-left: 2px solid var(--rose);
-        }
-
-        .sidebar-card--applications .sidebar-kicker {
-            color: var(--rose);
-        }
-
-        .sidebar-kicker {
-            margin: 0 0 0.45rem;
-            font-size: 0.71rem;
+        .rail-mark {
+            font-family: var(--font-display);
+            font-size: 1.62rem;
             font-weight: 700;
-            letter-spacing: 0.1em;
+            letter-spacing: -0.02em;
+            line-height: 1;
+            color: var(--s1);
+        }
+
+        .rail-sub {
+            font-family: var(--font-mono);
+            font-size: 0.65rem;
+            letter-spacing: 0.16em;
             text-transform: uppercase;
             color: var(--muted);
+            margin-top: 0.3rem;
         }
 
-        .sidebar-intro {
-            margin: 0;
-            font-size: 0.88rem;
-            line-height: 1.55;
-            color: var(--muted);
-        }
-
-        .sidebar-nav {
+        .rail-nav {
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            background: var(--surface);
+            padding: 0.35rem;
             display: grid;
-            gap: 0.05rem;
+            gap: 1px;
         }
 
-        .sidebar-nav a {
-            padding: 0.25rem 0;
-            border-bottom: 1px solid transparent;
-            color: var(--ink);
-            font-size: 0.92rem;
+        .rail-nav a {
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.3rem 0.4rem;
+            border-radius: 6px;
+            color: var(--ink-soft);
             font-weight: 500;
         }
 
-        .sidebar-nav a:hover {
-            color: var(--accent);
-            border-bottom-color: var(--line-strong);
-            text-decoration: none;
+        .rail-nav a:hover { background: #f4f2ee; text-decoration: none; color: var(--ink); }
+        .rail-nav a.is-active { background: var(--s1-soft); color: var(--s1); font-weight: 600; }
+
+        .dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            flex: none;
+            background: var(--dot, var(--muted));
         }
 
-        .sidebar-applications-note {
-            margin: 0.45rem 0 0;
-            font-size: 0.79rem;
-            line-height: 1.5;
+        .rail-nav .ext::after {
+            content: "↗";
+            margin-left: auto;
+            font-size: 0.76rem;
             color: var(--muted);
         }
 
-        .sidebar-applications-status {
-            display: inline-block;
-            margin-right: 0.2rem;
-            padding: 0.08rem 0.25rem;
-            border: 1px solid var(--rose);
-            border-radius: 3px;
-            color: var(--rose);
-            font-size: 0.66rem;
-            font-weight: 700;
-            letter-spacing: 0.07em;
+        .rail-block {
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            background: var(--surface);
+            border-top: 3px solid var(--s6);
+            padding: 0.6rem 0.7rem 0.65rem;
+        }
+
+        .rail-kicker {
+            font-family: var(--font-mono);
+            font-size: 0.63rem;
+            letter-spacing: 0.15em;
             text-transform: uppercase;
-            white-space: nowrap;
+            color: var(--s6);
+            font-weight: 700;
+            margin: 0 0 0.4rem;
         }
 
-        /* ---------- content ---------- */
-
-        .content-column {
-            display: grid;
-            gap: 0.7rem;
-            min-width: 0;
+        .rail-block a {
+            display: block;
+            padding: 0.16rem 0;
+            color: var(--ink-soft);
+            border-bottom: 1px dotted var(--line);
         }
 
-        .hero-panel,
-        .content-section,
-        .banner-card,
-        .banner-copy,
-        .banner-main,
-        .banner-summary,
-        .support-panel,
-        .cis-panel,
-        .message-panel,
-        .spotlight-card,
-        .directory-card,
-        .action-card {
-            min-width: 0;
+        .rail-block a:last-of-type { border-bottom: 0; }
+        .rail-block a:hover { color: var(--s6); }
+
+        .rail-note {
+            font-size: 0.73rem;
+            color: var(--muted);
+            margin: 0.45rem 0 0;
+            line-height: 1.4;
         }
 
-        .hero-panel,
-        .content-section,
-        .support-panel {
+        /* ---------- section frame ---------- */
+
+        main { display: grid; gap: 0.45rem; }
+
+        .sec {
+            position: relative;
             background: var(--surface);
             border: 1px solid var(--line);
             border-radius: var(--radius);
-            padding: 0.9rem;
+            padding: 0.5rem 0.55rem 0.55rem 0.7rem;
+            box-shadow: 0 1px 2px rgba(16, 24, 40, 0.035);
         }
 
-        .banner-card {
-            display: grid;
-            grid-template-columns: minmax(210px, 280px) minmax(0, 1fr);
-            gap: 0.9rem;
-            align-items: start;
+        .sec::before {
+            content: "";
+            position: absolute;
+            inset: 0 auto 0 0;
+            width: 5px;
+            background: var(--hue);
+            border-radius: var(--radius) 0 0 var(--radius);
         }
 
-        .banner-photo {
-            width: 100%;
-            aspect-ratio: 841 / 1870;
-            border: 1px solid var(--line);
-            border-radius: 8px;
-            background-color: var(--accent-soft);
-            background-image: url("CV_MCG/MCG_FEMALE_PHOTO_JUN_2026.png");
-            background-repeat: no-repeat;
-            background-size: contain;
-            background-position: center top;
+        .sec--1 { --hue: var(--s1); --hue-soft: var(--s1-soft); }
+        .sec--2 { --hue: var(--s2); --hue-soft: var(--s2-soft); }
+        .sec--3 { --hue: var(--s3); --hue-soft: var(--s3-soft); }
+        .sec--4 { --hue: var(--s4); --hue-soft: var(--s4-soft); }
+        .sec--5 { --hue: var(--s5); --hue-soft: var(--s5-soft); }
+
+        .sec-head {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.5rem;
+            padding-bottom: 0.28rem;
+            margin-bottom: 0.4rem;
+            border-bottom: 1px solid var(--line-soft);
         }
 
-        .banner-copy {
-            display: grid;
-            gap: 0.7rem;
-        }
-
-        .banner-main {
-            display: grid;
-            gap: 0.45rem;
-        }
-
-        .banner-eyebrow,
-        .hero-eyebrow,
-        .section-eyebrow,
-        .cis-kicker,
-        .message-tag,
-        .banner-summary-kicker,
-        .action-badge,
-        .quick-label,
-        .banner-fact-label,
-        .banner-summary-role {
-            margin: 0;
-            font-size: 0.7rem;
+        .sec-num {
+            font-family: var(--font-mono);
+            font-size: 0.71rem;
             font-weight: 700;
             letter-spacing: 0.1em;
+            line-height: 1.6;
+            color: var(--hue);
+            background: var(--hue-soft);
+            border: 1px solid var(--hue-soft);
+            border-radius: 6px;
+            padding: 0.12rem 0.38rem;
+            flex: none;
+            margin-top: 0.1rem;
+        }
+
+        .sec-kicker {
+            font-family: var(--font-mono);
+            font-size: 0.65rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            font-weight: 700;
+            color: var(--hue);
+            margin: 0 0 0.1rem;
+        }
+
+        .sec-title {
+            font-family: var(--font-display);
+            font-size: 1.27rem;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+            line-height: 1.25;
+            color: var(--hue);
+            margin: 0;
+        }
+
+        .sec-lead {
+            margin: 0.2rem 0 0;
+            font-size: 0.85rem;
+            color: var(--muted);
+            max-width: 78ch;
+        }
+
+        /* subtitle style — used for h3 inside sections */
+        .sub {
+            font-family: var(--font-body);
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.09em;
+            text-transform: uppercase;
+            color: var(--hue);
+            margin: 0 0 0.35rem;
+            padding-left: 0.45rem;
+            border-left: 3px solid var(--hue);
+            line-height: 1.35;
+        }
+
+        .mini-label {
+            font-family: var(--font-mono);
+            font-size: 0.63rem;
+            letter-spacing: 0.16em;
             text-transform: uppercase;
             color: var(--muted);
-        }
-
-        .banner-eyebrow,
-        .section-eyebrow {
-            color: var(--rose);
-        }
-
-        .banner-copy h1 {
-            font-size: clamp(2rem, 3.6vw, 2.75rem);
-            font-weight: 600;
-            line-height: 1.1;
-            color: var(--ink);
-        }
-
-        .banner-role-strip {
-            margin: 0;
-            font-size: 0.98rem;
-            color: var(--ink-soft);
-        }
-
-        .hero-social-links {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.2rem 0.7rem;
-        }
-
-        .hero-social-link {
-            font-size: 0.88rem;
-            font-weight: 500;
-        }
-
-        .banner-intro {
-            margin: 0;
-            max-width: 62ch;
-            font-size: 1rem;
-            color: var(--muted);
-        }
-
-        .banner-fact-grid {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 0;
-            margin-top: 0.25rem;
-            border-top: 1px solid var(--line);
-        }
-
-        .banner-fact {
-            padding: 0.45rem 0.5rem 0.45rem 0;
-            border-bottom: 1px solid var(--line);
-        }
-
-        .banner-fact:nth-child(even) {
-            padding-left: 0.5rem;
-            border-left: 1px solid var(--line);
-        }
-
-        .banner-fact strong {
-            display: block;
-            margin-top: 0.12rem;
-            font-weight: 500;
-            font-size: 0.92rem;
-            color: var(--ink-soft);
-        }
-
-        .banner-summary {
-            padding-top: 0.7rem;
-            border-top: 1px solid var(--line);
-            display: grid;
-            gap: 0.4rem;
-        }
-
-        .banner-summary-title {
-            margin: 0;
-            font-size: 1.05rem;
-            font-weight: 600;
-        }
-
-        .banner-summary-text {
-            margin: 0;
-            font-size: 0.92rem;
-            color: var(--muted);
-        }
-
-        .banner-summary-list {
-            display: grid;
-            gap: 0.2rem;
-        }
-
-        .summary-point {
-            font-size: 0.9rem;
-            color: var(--ink-soft);
-        }
-
-        .summary-point strong {
-            font-weight: 600;
-            color: var(--ink);
-        }
-
-        .banner-summary-chips,
-        .banner-tag {
-            display: none;
-        }
-
-        .hero-eyebrow {
+            font-weight: 700;
             margin: 0 0 0.25rem;
-            padding-top: 0.8rem;
-            border-top: 1px solid var(--line);
         }
 
-        .hero-description {
-            margin: 0;
-            max-width: 74ch;
-            font-size: 0.92rem;
-            color: var(--muted);
-        }
-
-        /* ---------- main document cards ---------- */
+        /* ---------- hero / profile ---------- */
 
         .hero-grid {
             display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 0.5rem;
-            margin-top: 0.6rem;
+            grid-template-columns: 132px minmax(0, 1fr) 224px;
+            gap: 0.65rem;
+            align-items: start;
         }
 
-        .action-card {
-            display: flex;
-            flex-direction: column;
-            gap: 0.4rem;
-            padding: 0.7rem;
-            border: 1px solid var(--line);
-            border-radius: 10px;
-            background: var(--surface);
-        }
-
-        .action-card h2 {
-            font-size: 1.02rem;
-            line-height: 1.4;
-            font-weight: 600;
-        }
-
-        .action-card p {
-            margin: 0;
-            font-size: 0.9rem;
-            color: var(--muted);
-        }
-
-        .action-cta {
-            align-self: flex-start;
-            display: inline-block;
-            padding: 0.55rem 1.05rem;
-            border-radius: 6px;
-            background: var(--accent);
-            color: #ffffff;
-            font-size: 0.86rem;
-            font-weight: 600;
-        }
-
-        .action-cta:hover,
-        .action-cta:focus {
-            background: var(--accent-ink);
-            color: #ffffff;
-            text-decoration: none;
-        }
-
-        .copy-social-select {
+        .hero-photo {
             width: 100%;
-            max-width: 330px;
-            padding: 0.25rem 0.55rem;
-            border: 1px solid var(--line-strong);
-            border-radius: 6px;
-            background: var(--surface);
+            aspect-ratio: 841 / 1870;
+            max-height: 290px;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            background: var(--s1-soft) url("CV_MCG/MCG_FEMALE_PHOTO_JUN_2026.png") no-repeat center top / contain;
+        }
+
+        .hero-name {
+            font-family: var(--font-display);
+            font-size: clamp(1.55rem, 2.6vw, 1.95rem);
+            font-weight: 700;
+            letter-spacing: -0.025em;
+            line-height: 1.08;
+            margin: 0.1rem 0 0.3rem;
             color: var(--ink);
-            font: inherit;
-            font-size: 0.86rem;
+            padding-bottom: 0.3rem;
+            border-bottom: 3px solid var(--hue);
+            display: inline-block;
         }
 
-        .copy-social-status {
-            margin: 0;
-            font-size: 0.8rem;
-            color: var(--muted);
-        }
-
-        /* ---------- support block ---------- */
-
-        .support-panel {
-            display: grid;
-            gap: 0.7rem;
-        }
-
-        .support-title {
-            margin: 0 0 0.2rem;
-            font-size: 0.98rem;
+        .hero-role {
+            font-family: var(--font-mono);
+            font-size: 0.76rem;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            color: var(--s1);
             font-weight: 600;
+            margin: 0 0 0.45rem;
         }
 
-        .support-text {
-            margin: 0;
-            max-width: 70ch;
+        .hero-role span { color: var(--line); margin: 0 0.1rem; }
+
+        .hero-intro {
             font-size: 0.9rem;
-            color: var(--muted);
+            color: var(--ink-soft);
+            margin: 0 0 0.5rem;
         }
 
-        .framework-card {
+        .chips {
             display: flex;
             flex-wrap: wrap;
-            align-items: center;
-            gap: 0.35rem;
-            font-size: 0.92rem;
+            gap: 0.25rem;
+            margin-bottom: 0.55rem;
         }
 
-        .framework-pill {
-            padding: 0.12rem 0.3rem;
-            border: 1px solid var(--line-strong);
-            border-radius: 4px;
-            font-size: 0.74rem;
+        .chips li {
+            font-size: 0.76rem;
             font-weight: 600;
-            letter-spacing: 0.05em;
+            padding: 0.13rem 0.42rem;
+            border-radius: 999px;
+            background: var(--s1-soft);
+            color: var(--s1);
+            border: 1px solid #dde5f1;
+            white-space: nowrap;
         }
 
         .social-row {
             display: flex;
             flex-wrap: wrap;
-            gap: 0.25rem 0.7rem;
+            gap: 0.3rem;
         }
 
-        .social-link {
-            font-size: 0.9rem;
-        }
-
-        .quick-label {
-            margin: 0;
-        }
-
-        .quick-links {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.2rem 0.7rem;
-        }
-
-        .pill-link {
-            font-size: 0.9rem;
-        }
-
-        /* ---------- sections ---------- */
-
-        .content-section .section-title,
-        .section-title {
-            margin: 0 0 0.3rem;
-            font-size: clamp(1.25rem, 2vw, 1.5rem);
-            font-weight: 600;
-        }
-
-        .section-text {
-            margin: 0;
-            max-width: 78ch;
-            font-size: 0.95rem;
-            color: var(--muted);
-        }
-
-        .cis-index-grid {
-            display: grid;
-            grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
-            gap: 0.9rem;
-            margin-top: 0.75rem;
-        }
-
-        .cis-panel + .cis-panel {
-            padding-left: 0.9rem;
-            border-left: 1px solid var(--line);
-        }
-
-        .cis-title {
-            margin: 0 0 0.3rem;
-            font-size: 1.05rem;
-            font-weight: 600;
-        }
-
-        .cis-panel p {
-            font-size: 0.92rem;
-            color: var(--muted);
-        }
-
-        .cis-link-row {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            gap: 0.5rem;
-            margin-top: 0.55rem;
-        }
-
-        .cis-inline-link {
-            font-size: 0.88rem;
-        }
-
-        .cis-module-grid {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            column-gap: 0.6rem;
-            margin-top: 0.25rem;
-        }
-
-        .cis-module {
-            padding: 0.3rem 0;
-            border-bottom: 1px solid var(--line);
-            font-size: 0.9rem;
+        .social-row a {
+            font-family: var(--font-mono);
+            font-size: 0.71rem;
+            padding: 0.2rem 0.45rem;
+            border: 1px solid var(--line);
+            border-radius: 6px;
+            background: #fbfaf8;
             color: var(--ink-soft);
         }
 
-        .cis-note {
-            margin: 0.45rem 0 0;
-            font-size: 0.85rem;
-            color: var(--muted);
-        }
+        .social-row a:hover { border-color: var(--s1); color: var(--s1); text-decoration: none; }
 
-        /* ---------- reflection ---------- */
-
-        .reflection-grid {
+        .hero-facts {
+            border-left: 1px solid var(--line-soft);
+            padding-left: 0.6rem;
             display: grid;
-            grid-template-columns: minmax(0, 1.05fr) 210px minmax(0, 1.05fr);
-            gap: 0.7rem;
-            margin-top: 0.75rem;
-        }
-
-        .message-panel--es {
-            padding-right: 0.9rem;
-            border-right: 1px solid var(--line);
-        }
-
-        .message-tag {
-            margin: 0 0 0.4rem;
-        }
-
-        .message-body p {
-            font-size: 0.9rem;
-            line-height: 1.7;
-            color: var(--ink-soft);
-        }
-
-        .message-body a {
-            overflow-wrap: anywhere;
-            word-break: break-word;
-        }
-
-        .spotlight-column {
-            display: grid;
-            gap: 0.5rem;
+            gap: 0.4rem;
             align-content: start;
         }
 
-        .spotlight-card {
-            padding: 0.4rem;
+        .fact {
+            display: grid;
+            gap: 0.05rem;
+        }
+
+        .fact-label {
+            font-family: var(--font-mono);
+            font-size: 0.6rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--s1);
+            font-weight: 700;
+        }
+
+        .fact-value {
+            font-size: 0.8rem;
+            line-height: 1.35;
+            color: var(--ink-soft);
+        }
+
+        /* ---------- compact folds ---------- */
+
+        .fold {
             border: 1px solid var(--line);
             border-radius: 8px;
-            background: var(--canvas);
-            text-align: center;
+            background: #fcfbf9;
         }
 
-        .spotlight-card img {
-            width: 100%;
-            height: auto;
-            aspect-ratio: 294 / 499;
+        .fold + .fold { margin-top: 0.45rem; }
+
+        .fold > summary {
+            cursor: pointer;
+            padding: 0.3rem 0.5rem;
+            display: flex;
+            align-items: baseline;
+            gap: 0.5rem;
+            font-size: 0.84rem;
+            font-weight: 600;
+            color: var(--ink-soft);
+            list-style: none;
         }
 
-        .spotlight-emoji,
-        .spotlight-note {
-            display: none;
+        .fold > summary::-webkit-details-marker { display: none; }
+
+        .fold > summary::before {
+            content: "▸";
+            color: var(--hue);
+            font-size: 0.76rem;
+            transition: transform 0.15s ease;
+            flex: none;
         }
 
-        .directory-card {
-            display: block;
-            font-size: 0.8rem;
+        .fold[open] > summary::before { transform: rotate(90deg); }
+
+        .fold-meta {
+            margin-left: auto;
+            font-family: var(--font-mono);
+            font-size: 0.63rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--muted);
+            font-weight: 600;
+        }
+
+        .fold-body {
+            padding: 0 0.55rem 0.45rem;
+            font-size: 0.85rem;
+            line-height: 1.5;
+            color: var(--ink-soft);
+            border-top: 1px dashed var(--line);
+            padding-top: 0.45rem;
+        }
+
+        .fold-body p { margin: 0 0 0.4rem; }
+        .fold-body strong { color: var(--ink); }
+
+        .lead-quote {
+            font-family: var(--font-display);
+            font-size: 0.97rem;
+            line-height: 1.45;
+            color: var(--ink);
+            border-left: 2px solid var(--hue);
+            padding-left: 0.55rem;
+            margin: 0 0 0.5rem !important;
+        }
+
+        /* ---------- document cards ---------- */
+
+        .doc-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0.45rem;
+        }
+
+        .doc-card {
+            border: 1px solid var(--line);
+            border-top: 3px solid var(--s2);
+            border-radius: 8px;
+            background: var(--s2-soft);
+            padding: 0.6rem 0.65rem;
+            display: grid;
+            gap: 0.3rem;
+            align-content: start;
+        }
+
+        .doc-card--en { border-top-color: #b0748a; background: #fdf7f9; }
+
+        .doc-kicker {
+            font-family: var(--font-mono);
+            font-size: 0.6rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--s2);
+            font-weight: 700;
+        }
+
+        .doc-title {
+            font-family: var(--font-display);
+            font-size: 0.99rem;
+            font-weight: 600;
+            line-height: 1.25;
+            letter-spacing: -0.005em;
+            color: var(--ink);
+            margin: 0;
+        }
+
+        .doc-note { font-size: 0.8rem; color: var(--muted); margin: 0; }
+
+        .doc-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.3rem;
+            align-items: center;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 0.24rem 0.55rem;
+            border-radius: 6px;
+            background: var(--hue);
+            color: #fff;
+            border: 1px solid var(--hue);
+        }
+
+        .btn:hover { text-decoration: none; filter: brightness(1.08); }
+
+        .copy-social-select {
+            flex: 1 1 130px;
+            min-width: 0;
+            font-family: var(--font-body);
+            font-size: 0.76rem;
+            padding: 0.22rem 0.35rem;
+            border: 1px solid var(--line);
+            border-radius: 6px;
+            background: #fff;
+            color: var(--ink-soft);
+        }
+
+        .copy-social-select[data-copied="true"] { border-color: var(--s5); color: var(--s5); }
+
+        .copy-social-status {
+            font-size: 0.71rem;
+            color: var(--muted);
+            margin: 0;
+            min-height: 1em;
+        }
+
+        /* ---------- framework strip ---------- */
+
+        .strip {
+            margin-top: 0.55rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.35rem;
+            align-items: center;
+            border-top: 1px solid var(--line-soft);
+            padding-top: 0.5rem;
+        }
+
+        .strip-label {
+            font-family: var(--font-mono);
+            font-size: 0.6rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--muted);
+            font-weight: 700;
+            margin-right: 0.15rem;
+        }
+
+        .strip a {
+            font-size: 0.76rem;
+            padding: 0.16rem 0.42rem;
+            border: 1px dashed var(--line);
+            border-radius: 6px;
+            color: var(--ink-soft);
+        }
+
+        .strip a:hover { border-style: solid; border-color: var(--s2); color: var(--s2); text-decoration: none; }
+
+        /* ---------- christianity ---------- */
+
+        .cis-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+            gap: 0.75rem;
+            margin-top: 0.2rem;
+        }
+
+        .cis-text { font-size: 0.85rem; color: var(--ink-soft); }
+        .cis-text p { margin: 0 0 0.4rem; }
+
+        .module-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.22rem;
+        }
+
+        .module-chips li {
+            font-family: var(--font-mono);
+            font-size: 0.67rem;
+            letter-spacing: 0.05em;
+            padding: 0.13rem 0.36rem;
+            border-radius: 4px;
+            background: var(--s3-soft);
+            color: var(--s3);
+            border: 1px solid #e4e0f4;
+        }
+
+        .cis-side {
+            border-left: 1px solid var(--line-soft);
+            padding-left: 0.7rem;
+        }
+
+        .cis-note {
+            font-size: 0.76rem;
+            color: var(--muted);
+            margin: 0.45rem 0 0;
             line-height: 1.4;
         }
 
         /* ---------- directory ---------- */
 
-        .directory-grid {
-            list-style: none;
-            margin: 0.7rem 0 0;
-            padding: 0;
+        .dir-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-            gap: 0 0.9rem;
-            font-size: 0.94rem;
+            grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+            gap: 0.3rem;
         }
 
-        .directory-grid > li {
-            padding: 0.4rem 0;
-            border-bottom: 1px solid var(--line);
+        .dir-card {
+            border: 1px solid var(--line);
+            border-radius: 7px;
+            background: #fcfbf9;
+            padding: 0.32rem 0.45rem;
+            display: grid;
+            gap: 0.1rem;
+            align-content: start;
         }
 
-        .directory-grid ul {
-            list-style: none;
-            margin: 0.2rem 0 0;
-            padding-left: 0.45rem;
-            border-left: 1px solid var(--line);
+        .dir-card:hover { border-color: var(--s5); background: var(--s5-soft); }
+        .dir-card--muted { background: #f7f6f3; }
+        .dir-card--muted .dir-name { color: var(--muted); }
+
+        .dir-name {
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--ink);
+            letter-spacing: -0.005em;
+            display: block;
         }
 
-        .directory-grid ul li {
-            padding: 0.18rem 0;
-            font-size: 0.89rem;
+        a.dir-name:hover { color: var(--s5); text-decoration: none; }
+
+        .dir-sub {
+            font-family: var(--font-mono);
+            font-size: 0.65rem;
+            letter-spacing: 0.06em;
+            color: var(--muted);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.35rem;
         }
 
-        .micro-link {
-            margin: 0.5rem 0 0;
+        .dir-sub a { color: var(--s5); font-weight: 600; }
+        .dir-sub a:hover { text-decoration: underline; }
+
+        .support-row {
+            margin-top: 0.55rem;
         }
 
-        .micro-link a {
+        .support-row + .fold { margin-top: 0.55rem; }
+
+        /* compact restyle of the shared oversight banner, scoped to this page */
+        [data-veeduria-support-slot] .veeduria-support-banner {
+            margin: 0;
+            padding: 0.55rem 0.7rem;
+            border: 1px solid #dde5f1;
+            border-left: 3px solid var(--s2);
+            border-radius: 8px;
+            background: #f8fafd;
+            box-shadow: none;
+            color: var(--ink);
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) auto;
+            gap: 0.45rem 0.9rem;
+            align-items: center;
+        }
+
+        [data-veeduria-support-slot] .veeduria-support-banner__eyebrow {
+            grid-column: 1;
+            margin: 0;
+            font-family: var(--font-mono);
+            font-size: 0.6rem;
+            letter-spacing: 0.16em;
+            color: var(--s2);
+        }
+
+        [data-veeduria-support-slot] .veeduria-support-banner__title {
+            grid-column: 1;
+            font-family: var(--font-display);
+            font-size: 0.97rem;
+            line-height: 1.25;
+            color: var(--ink);
+        }
+
+        [data-veeduria-support-slot] .veeduria-support-banner__copy {
+            grid-column: 1;
+            margin: 0;
+            font-size: 0.78rem;
+            line-height: 1.4;
+            color: var(--muted);
+        }
+
+        [data-veeduria-support-slot] .veeduria-support-banner__actions {
+            grid-column: 2;
+            grid-row: 1 / span 3;
+            margin: 0;
+            display: grid;
+            gap: 0.2rem;
+            justify-items: end;
+        }
+
+        [data-veeduria-support-slot] .veeduria-support-banner__link {
+            min-height: 0;
+            padding: 0.28rem 0.65rem;
+            border-radius: 6px;
+            background: var(--s2);
+            border-color: var(--s2);
+            font-size: 0.78rem;
+            white-space: nowrap;
+        }
+
+        [data-veeduria-support-slot] .veeduria-support-banner__url {
+            font-size: 0.67rem;
+            color: var(--muted);
+            text-align: right;
+        }
+
+        [data-veeduria-support-slot] .veeduria-support-banner__url a { color: var(--s1) !important; }
+
+        .dir-flat {
             font-size: 0.8rem;
             color: var(--muted);
+            display: flex;
+            align-items: center;
+            min-height: 2.1rem;
+        }
+
+        /* ---------- footer ---------- */
+
+        .foot {
+            font-size: 0.71rem;
+            color: var(--muted);
+            text-align: center;
+            padding: 0.35rem 0 0;
+            font-family: var(--font-mono);
+            letter-spacing: 0.05em;
         }
 
         /* ---------- responsive ---------- */
 
-        @media (max-width: 1024px) {
-            .page-shell {
-                grid-template-columns: 1fr;
-                gap: 0.9rem;
-                padding: 0.6rem 0.5rem 1.2rem;
+        @media (max-width: 980px) {
+            .hero-grid { grid-template-columns: 112px minmax(0, 1fr); }
+            .hero-facts {
+                grid-column: 1 / -1;
+                border-left: 0;
+                border-top: 1px solid var(--line-soft);
+                padding: 0.55rem 0 0;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                display: grid;
             }
+        }
 
-            .sidebar {
-                position: static;
-                order: 0;
+        @media (max-width: 920px) {
+            .shell { grid-template-columns: minmax(0, 1fr); padding: 0.25rem; }
+            .rail {
+                display: contents;
             }
-
-            .content-column {
-                order: 1;
-            }
-
-            .sidebar-nav {
-                grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-                column-gap: 0.7rem;
-            }
-
-            .banner-card {
-                grid-template-columns: minmax(160px, 200px) minmax(0, 1fr);
-                gap: 0.7rem;
-            }
-
-            .reflection-grid {
-                grid-template-columns: 1fr;
-                gap: 0.8rem;
-            }
-
-            .message-panel--es {
-                padding-right: 0;
-                padding-bottom: 0.8rem;
-                border-right: 0;
-                border-bottom: 1px solid var(--line);
-            }
-
-            .spotlight-column {
-                grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            .rail-top { display: none; }
+            .rail-block {
+                padding: 0.3rem 0.4rem;
+                border-top-width: 2px;
+                display: flex;
+                flex-wrap: nowrap;
+                overflow-x: auto;
+                gap: 0.25rem;
                 align-items: center;
+                scrollbar-width: thin;
             }
+            .rail-block .rail-kicker {
+                margin: 0 0.15rem 0 0;
+            }
+            .rail-block a {
+                display: inline-block;
+                flex: 0 0 auto;
+                white-space: nowrap;
+                padding: 0.1rem 0.35rem;
+                border: 1px solid var(--line);
+                border-radius: 5px;
+                font-size: 0.73rem;
+                background: #fbfaf8;
+            }
+            .rail-block a:hover { border-color: var(--s6); }
+            .rail-note { margin: 0; font-size: 0.67rem; flex: 0 0 auto; white-space: nowrap; }
+            .rail-block .rail-kicker { flex: 0 0 auto; white-space: nowrap; }
+            .rail-nav {
+                display: flex;
+                overflow-x: auto;
+                gap: 0.2rem;
+                padding: 0.25rem;
+                scrollbar-width: thin;
+                position: sticky;
+                top: 0;
+                z-index: 6;
+                background: var(--canvas);
+                border-radius: 8px;
+                border: 1px solid var(--line);
+                box-shadow: 0 2px 6px rgba(16, 24, 40, 0.06);
+            }
+            .rail-nav a { white-space: nowrap; padding: 0.22rem 0.45rem; }
+            .rail-nav .ext::after { display: none; }
+            .cis-grid { grid-template-columns: minmax(0, 1fr); }
+            .cis-side { border-left: 0; border-top: 1px solid var(--line-soft); padding: 0.55rem 0 0; }
         }
 
         @media (max-width: 760px) {
-            .page-shell {
-                padding: 0.5rem 0.4rem 1rem;
+            [data-veeduria-support-slot] .veeduria-support-banner {
+                grid-template-columns: minmax(0, 1fr);
+                gap: 0.3rem;
             }
+            [data-veeduria-support-slot] .veeduria-support-banner__actions {
+                grid-column: 1;
+                grid-row: auto;
+                justify-items: start;
+                margin-top: 0.35rem;
+            }
+            [data-veeduria-support-slot] .veeduria-support-banner__url { text-align: left; }
+        }
 
-            .sidebar-intro {
-                display: none;
-            }
+        @media (max-width: 620px) {
+            .hero-grid { grid-template-columns: minmax(0, 1fr); }
+            .hero-photo { max-width: 116px; }
+            .doc-grid { grid-template-columns: minmax(0, 1fr); }
+            .dir-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .sec { padding: 0.45rem 0.45rem 0.5rem 0.6rem; }
+            .sec-title { font-size: 1.13rem; }
+        }
 
-            .sidebar-nav {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-                column-gap: 0.5rem;
-            }
+        @media print {
+            .rail, .foot { display: none; }
+            .shell { display: block; padding: 0; }
+            .sec { break-inside: avoid; box-shadow: none; margin-bottom: 0.5rem; }
+            .fold[open] > summary { display: none; }
+        }
 
-            .sidebar-nav a {
-                font-size: 0.86rem;
-            }
-
-            .hero-panel,
-            .content-section,
-            .support-panel {
-                padding: 0.7rem;
-            }
-
-            .banner-card {
-                grid-template-columns: 1fr;
-            }
-
-            .banner-photo {
-                width: min(100%, 240px);
-                justify-self: center;
-            }
-
-            .banner-fact-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .banner-fact:nth-child(even) {
-                padding-left: 0;
-                border-left: 0;
-            }
-
-            .hero-grid,
-            .cis-index-grid {
-                grid-template-columns: 1fr;
-                gap: 0.6rem;
-            }
-
-            .cis-panel + .cis-panel {
-                padding-left: 0;
-                padding-top: 0.7rem;
-                border-left: 0;
-                border-top: 1px solid var(--line);
-            }
-
-            .cis-module-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .spotlight-column {
-                grid-template-columns: 1fr;
-            }
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            * { transition: none !important; }
         }
     </style>
-<link rel="stylesheet" href="/veeduria-support-banner.css" data-veeduria-support="1">
+ <link rel="stylesheet" href="/veeduria-support-banner.css" data-veeduria-support="1">
 </head>
 <body>
-    <div class="page-shell">
-        <aside class="sidebar">
-            <div class="sidebar-card">
-                <p class="sidebar-kicker">👩‍💼 Navigation</p>
-                <p class="sidebar-intro">A quick, clean access point aligned with the visual language of Informática y Buen Gobierno, with a more feminine tone.</p>
+    <div class="shell">
+        <!-- ================= left rail ================= -->
+        <aside class="rail" aria-label="Navigation">
+            <div class="rail-top">
+                <p class="rail-mark">MCG</p>
+                <p class="rail-sub">Index · 2026</p>
             </div>
 
-            <div class="sidebar-card">
-                <nav class="sidebar-nav" aria-label="Main navigation">
-                    <a href="#inicio">👩‍💼 Home</a>
-                    <a href="#documentos">👩‍⚖️ Key documents</a>
-                    <a href="CV_MCG/2025/tech_assessments.html" target="_blank" rel="noopener">List of technical assessments</a>
-                    <a href="#christianity-index">✝️ Christianity CIS</a>
-                    <a href="#enlaces">👩‍💻 Links and networks</a>
-                    <a href="#reflexion-es">👩‍🦳 Spanish Rosary text</a>
-                    <a href="#reflexion-en">👩‍💬 Message in English</a>
-                    <a href="#directorio">👩‍🔎 Directory</a>
-                </nav>
-            </div>
+            <nav class="rail-nav" aria-label="Section navigation">
+                <a href="#inicio" data-nav="inicio"><span class="dot" style="--dot: var(--s1)"></span>Profile</a>
+                <a href="#documentos" data-nav="documentos"><span class="dot" style="--dot: var(--s2)"></span>Key documents</a>
+                <a href="#christianity-index" data-nav="christianity-index"><span class="dot" style="--dot: var(--s3)"></span>Christianity</a>
+                <a href="#reflexion" data-nav="reflexion"><span class="dot" style="--dot: var(--s4)"></span>Reflection</a>
+                <a href="#directorio" data-nav="directorio"><span class="dot" style="--dot: var(--s5)"></span>Directory</a>
+                <a class="ext" href="CV_MCG/2025/tech_assessments.html" target="_blank" rel="noopener">Technical assessments</a>
+            </nav>
 
-            <div class="sidebar-card sidebar-card--applications">
-                <p class="sidebar-kicker">📋 Current Job Applications</p>
-                <nav class="sidebar-nav" aria-label="Current job applications">
-                    <a href="CV_MCG/2025/current_processes.html" target="_blank" rel="noopener">📄 Application tracker</a>
-                    <a href="CV_MCG/2025/smash_full_stack_dotnet_angular_p169_process.html" target="_blank" rel="noopener">🏢 SMASH · Full Stack .NET / Angular</a>
-                    <a href="CV_MCG/2025/oktana_full_stack_engineer_process.html" target="_blank" rel="noopener">🏢 Oktana · Full Stack Engineer</a>
-                </nav>
-                <p class="sidebar-applications-note"><span class="sidebar-applications-status">2 processes</span>Published in the tracker · Last update October 2026.</p>
+            <div class="rail-block">
+                <p class="rail-kicker">Current applications</p>
+                <a href="CV_MCG/2025/current_processes.html" target="_blank" rel="noopener">Application tracker</a>
+                <a href="CV_MCG/2025/smash_full_stack_dotnet_angular_p169_process.html" target="_blank" rel="noopener">SMASH · .NET / Angular</a>
+                <a href="CV_MCG/2025/oktana_full_stack_engineer_process.html" target="_blank" rel="noopener">Oktana · Full Stack</a>
+                <p class="rail-note">2 processes · last update October 2026</p>
             </div>
         </aside>
 
-        <main class="content-column">
-            <section class="hero-panel" id="inicio">
-                <div class="banner-card">
-                    <div class="banner-photo" role="img" aria-label="Manuela Cortés Granados"></div>
-
-                    <div class="banner-copy">
-                        <div class="banner-main">
-                            <p class="banner-eyebrow">👩‍💼 Personal profile and directory</p>
-                            <h1>Manuela Cortés Granados</h1>
-                            <p class="banner-role-strip">Senior Software Engineer · Pianist · Citizen Oversight Advocate</p>
-                            <div class="hero-social-links" aria-label="Featured social links">
-                                <a class="hero-social-link" href="https://www.linkedin.com/in/mcortesgranados/" target="_blank" rel="noopener">👩‍💻 linkedin.com/in/mcortesgranados</a>
-                                <a class="hero-social-link" href="https://www.facebook.com/manuelcortesgranados" target="_blank" rel="noopener">📘 facebook.com/manuelcortesgranados</a>
-                                <a class="hero-social-link" href="https://www.instagram.com/mcortesgranados/" target="_blank" rel="noopener">📸 instagram.com/mcortesgranados</a>
-                            </div>
-                            <p class="banner-intro">An interdisciplinary profile connecting software engineering, public-transparency analytics, artistic expression at the piano, and a visible voice in citizenship, diversity, and Marian faith causes.</p>
-                            <div class="banner-fact-grid">
-                                <div class="banner-fact">
-                                    <span class="banner-fact-label">Specialization</span>
-                                    <strong>Java / Spring Boot, Python, secure APIs, Data &amp; AI</strong>
-                                </div>
-                                <div class="banner-fact">
-                                    <span class="banner-fact-label">Track record</span>
-                                    <strong>28+ years in enterprise software, integration, cloud, and automation</strong>
-                                </div>
-                                <div class="banner-fact">
-                                    <span class="banner-fact-label">Music</span>
-                                    <strong>Pianist with 324 documented songs in her repertoire</strong>
-                                </div>
-                                <div class="banner-fact">
-                                    <span class="banner-fact-label">Causes</span>
-                                    <strong>Trans LGBTQ+ activist, Marian Catholic activist, and citizen oversight advocate</strong>
-                                </div>
-                            </div>
-                        </div>
-
-                        <aside class="banner-summary" aria-label="Main summary">
-                            <p class="banner-summary-kicker">🎀 Integrated profile</p>
-                            <p class="banner-summary-title">Technology, citizenship, art, and faith</p>
-                            <p class="banner-summary-role">INFORMATICA Y BUEN GOBIERNO · Citizen Oversight</p>
-                            <p class="banner-summary-text">According to the 2026 resume, she brings <strong>28+ years of experience</strong> in enterprise software, integration, cloud, Python automation, data work, and AI-assisted technical delivery, with recent focus on <strong>Java / Spring Boot</strong>, secure APIs, modernization, and cloud-native architectures.</p>
-                            <p class="banner-summary-text">Her profile also brings together piano performance, civic commitment, and an active presence in diversity and Marian spirituality causes.</p>
-                            <div data-veeduria-support-slot></div>
-                            <div class="banner-summary-list">
-                                <div class="summary-point"><strong>💼 Engineering:</strong> backend development, data integration, automation, APIs, and scalable solutions for demanding environments.</div>
-                                <div class="summary-point"><strong>🏛️ Citizen oversight:</strong> experience linked to <strong>INFORMATICA Y BUEN GOBIERNO</strong>, focused on transparency, public information, and civic oversight.</div>
-                                <div class="summary-point"><strong>🎹 Piano:</strong> a documented repertoire of <strong>324 songs</strong> as a pianist and musician.</div>
-                                <div class="summary-point"><strong>🌷 Identity:</strong> <strong>Trans LGBTQ+</strong> activist, <strong>Marian Catholic</strong> activist, and <strong>citizen oversight advocate</strong>.</div>
-                            </div>
-                            <div class="banner-summary-chips">
-                                <span class="summary-chip">💼 28+ years</span>
-                                <span class="summary-chip">🎹 324 songs</span>
-                                <span class="summary-chip">🏛️ Citizen oversight advocate</span>
-                                <span class="summary-chip">🏳️‍⚧️ Trans LGBTQ+ activist</span>
-                                <span class="summary-chip">🙏 Marian Catholic</span>
-                            </div>
-                        </aside>
-                    </div>
-
-                    <div class="banner-tag">👩‍⚖️ MCG</div>
-                </div>
-
-                <p class="hero-eyebrow">👩‍⚖️ Main documents</p>
-                <p class="hero-description">The central access points preserve your main materials exactly as they are, now presented inside a more structured, clearer landing page that is much closer to the reference site style.</p>
-
-                <div class="hero-grid" id="documentos">
-                    <article class="action-card">
-                        <div class="action-badge">👩‍⚖️ Most-used access</div>
-                        <h2>PETICIONES AL SANTO ROSARIO PARA EVITAR LA DESTRUCCIÓN DEL GENERO HUMANO</h2>
-                        <p>Main Spanish document, preserved intact inside a featured card.</p>
-                        <a class="action-cta" href="PETICIONES-SANTO-ROSARIO.html" target="_blank" rel="noopener">Click here &gt;</a>
-                        <select class="copy-social-select" id="copy-social-select" aria-label="Selecciona el texto que deseas copiar" aria-describedby="copy-social-status">
-                            <option value="" selected>Copiar Redes</option>
-                            <option value="venezuela">Copiar Texto - Sismos Venezuela y Colombia</option>
-                            <option value="despidos">Copiar Texto - Despidos súbitos del trabajo</option>
-                        </select>
-                        <p class="copy-social-status" id="copy-social-status" role="status" aria-live="polite">Selecciona una opción para copiar el texto de inmediato.</p>
-                    </article>
-
-                    <article class="action-card">
-                        <div class="action-badge">👩‍💬 Main access</div>
-                        <h2>PETITIONS TO THE HOLY ROSARY TO PREVENT THE DESTRUCTION OF HUMANITY</h2>
-                        <p>English version presented with the same visual priority and the same strong entry point.</p>
-                        <a class="action-cta" href="PETITIONS-HOLY-ROSARY.html" target="_blank" rel="noopener">Click here &gt;</a>
-                        <select class="copy-social-select" id="copy-social-select-en" aria-label="Select the text you want to copy" aria-describedby="copy-social-status-en">
-                            <option value="" selected>Copy for Social Media</option>
-                            <option value="earthquakes">Copy Text - Venezuela and Colombia Earthquakes</option>
-                            <option value="layoffs">Copy Text - Sudden Job Layoffs</option>
-                        </select>
-                        <p class="copy-social-status" id="copy-social-status-en" role="status" aria-live="polite">Select an option to copy the text immediately.</p>
-                    </article>
-                </div>
-
-                <div class="support-panel">
+        <main>
+            <!-- ================= 01 profile ================= -->
+            <section class="sec sec--1" id="inicio">
+                <div class="sec-head">
+                    <span class="sec-num">01</span>
                     <div>
-                        <p class="support-title">👩‍🏫 Complementary framework</p>
-                        <p class="support-text">The technical resource and social links are still present, but now reorganized as a cleaner support block that stays more consistent with the reference site's visual language.</p>
+                        <p class="sec-kicker">Personal profile</p>
+                        <h1 class="sec-title hero-name">Manuela Cortés Granados</h1>
+                        <p class="sec-lead">Engineering, civic oversight, music and faith in one place.</p>
+                    </div>
+                </div>
+
+                <div class="hero-grid">
+                    <div class="hero-photo" role="img" aria-label="Manuela Cortés Granados"></div>
+
+                    <div class="hero-id">
+                        <p class="hero-role">Senior Software Engineer <span>·</span> Pianist <span>·</span> Citizen Oversight Advocate</p>
+                        <p class="hero-intro">An interdisciplinary profile connecting software engineering, public-transparency analytics, artistic expression at the piano, and a visible voice in citizenship, diversity, and Marian faith causes.</p>
+
+                        <ul class="chips" aria-label="Profile highlights">
+                            <li>💼 28+ years</li>
+                            <li>🎹 324 songs</li>
+                            <li>🏛️ Oversight advocate</li>
+                            <li>🏳️‍⚧️ Trans LGBTQ+</li>
+                            <li>🙏 Marian Catholic</li>
+                        </ul>
+
+                        <div class="social-row" id="enlaces" aria-label="Social links">
+                            <a href="https://www.linkedin.com/in/mcortesgranados/" target="_blank" rel="noopener">in/mcortesgranados</a>
+                            <a href="https://www.youtube.com/@mcortesgranados" target="_blank" rel="noopener">youtube/@mcortesgranados</a>
+                            <a href="https://www.facebook.com/manuelcortesgranados" target="_blank" rel="noopener">fb/manuelcortesgranados</a>
+                            <a href="https://www.instagram.com/mcortesgranados/" target="_blank" rel="noopener">ig/mcortesgranados</a>
+                        </div>
                     </div>
 
-                    <div class="framework-card">
-                        <a href="Fair Technical Assessment Framework.pdf" target="_blank" rel="noopener"><strong>Fair Technical Assessment/Technical Interview Framework</strong></a>
-                        <a class="framework-pill" href="FAIR_TECHNICAL_ASSESSMENT_FRAMEWORK/FAIR_TECHNIAL_ASSESSMENT_FRAMEWORK.html" target="_blank" rel="noopener">HTML</a>
-                    </div>
+                    <aside class="hero-facts" aria-label="Profile at a glance">
+                        <div class="fact">
+                            <span class="fact-label">Specialization</span>
+                            <span class="fact-value">Java / Spring Boot, Python, secure APIs, Data &amp; AI</span>
+                        </div>
+                        <div class="fact">
+                            <span class="fact-label">Track record</span>
+                            <span class="fact-value">28+ years in enterprise software, integration, cloud and automation</span>
+                        </div>
+                        <div class="fact">
+                            <span class="fact-label">Music</span>
+                            <span class="fact-value">Pianist, 324 documented songs in repertoire</span>
+                        </div>
+                        <div class="fact">
+                            <span class="fact-label">Causes</span>
+                            <span class="fact-value">Trans LGBTQ+ activism, Marian faith, citizen oversight</span>
+                        </div>
+                    </aside>
+                </div>
 
-                    <div class="social-row" id="enlaces">
-                        <a class="social-link" href="https://www.linkedin.com/in/mcortesgranados/" target="_blank" rel="noopener">👩‍💻 https://www.linkedin.com/in/mcortesgranados/</a>
-                        <a class="social-link" href="https://www.youtube.com/@mcortesgranados" target="_blank" rel="noopener">👩‍🎤 https://www.youtube.com/@mcortesgranados</a>
-                    </div>
+                <div class="support-row">
+                    <div data-veeduria-support-slot></div>
+                </div>
 
-                    <p class="quick-label">👩‍🔎 Other quick links</p>
-                    <div class="quick-links">
-                        <a class="pill-link" href="CHRISTIANITY/index.html">📖 CHRISTIANITY</a>
-                        <a class="pill-link" href="#christianity-index">✝️ CHRISTIANITY CIS</a>
-                        <a class="pill-link" href="CV_MCG/2025/index.html" target="_blank" rel="noopener">📄 CV MCG 2025</a>
-                        <a class="pill-link" href="CV_MCG/2025/tech_assessments.html" target="_blank" rel="noopener">Technical assessments</a>
-                        <a class="pill-link" href="https://mcortesgranados.github.io/IT_KNOWLEDGE_BASE/IT.html" target="_blank" rel="noopener">💻 IT KNOWLEDGE BASE</a>
-                        <a class="pill-link" href="LGBTQ+/lgbtq+.html" target="_blank" rel="noopener">🏳️‍🌈 LGBTQ+</a>
-                        <a class="pill-link" href="POETRY/index.html" target="_blank" rel="noopener">📜 POETRY</a>
-                        <a class="pill-link" href="OTHER/OTHER.html" target="_blank" rel="noopener">📂 OTHER</a>
-                        <a class="pill-link" href="FINCA_RAIZ/index.html">FINCA RAIZ</a>
-                        <a class="pill-link" href="NU_SKIN/index.html">NU_SKIN</a>
+                <details class="fold">
+                    <summary>Integrated profile · technology, citizenship, art and faith<span class="fold-meta">Open</span></summary>
+                    <div class="fold-body">
+                        <p class="lead-quote">According to the 2026 resume, she brings <strong>28+ years of experience</strong> in enterprise software, integration, cloud, Python automation, data work, and AI-assisted technical delivery, with recent focus on <strong>Java / Spring Boot</strong>, secure APIs, modernization and cloud-native architectures.</p>
+                        <p><strong>💼 Engineering:</strong> backend development, data integration, automation, APIs and scalable solutions for demanding environments.</p>
+                        <p><strong>🏛️ Citizen oversight:</strong> experience linked to <strong>INFORMATICA Y BUEN GOBIERNO</strong>, focused on transparency, public information and civic oversight.</p>
+                        <p><strong>🎹 Piano:</strong> a documented repertoire of <strong>324 songs</strong> as a pianist and musician.</p>
+                        <p><strong>🌷 Identity:</strong> <strong>Trans LGBTQ+</strong> activist, <strong>Marian Catholic</strong> activist and <strong>citizen oversight advocate</strong>.</p>
                     </div>
+                </details>
+            </section>
+
+            <!-- ================= 02 documents ================= -->
+            <section class="sec sec--2" id="documentos">
+                <div class="sec-head">
+                    <span class="sec-num">02</span>
+                    <div>
+                        <p class="sec-kicker">Main documents</p>
+                        <h2 class="sec-title">Petitions to the Holy Rosary</h2>
+                        <p class="sec-lead">The two principal documents, Spanish and English, with ready-to-copy social texts.</p>
+                    </div>
+                </div>
+
+                <div class="doc-grid">
+                    <article class="doc-card">
+                        <p class="doc-kicker">🇪🇸 Spanish · most used</p>
+                        <h3 class="doc-title">Peticiones al Santo Rosario para evitar la destrucción del género humano</h3>
+                        <p class="doc-note">Main Spanish document, preserved intact in its own web viewer.</p>
+                        <div class="doc-actions">
+                            <a class="btn" href="PETICIONES-SANTO-ROSARIO.html" target="_blank" rel="noopener">Open document ›</a>
+                            <select class="copy-social-select" id="copy-social-select" aria-label="Selecciona el texto que deseas copiar" aria-describedby="copy-social-status">
+                                <option value="" selected>Copiar redes</option>
+                                <option value="venezuela">Sismos Venezuela y Colombia</option>
+                                <option value="despidos">Despidos súbitos del trabajo</option>
+                            </select>
+                        </div>
+                        <p class="copy-social-status" id="copy-social-status" role="status" aria-live="polite">Selecciona una opción para copiar el texto.</p>
+                    </article>
+
+                    <article class="doc-card doc-card--en">
+                        <p class="doc-kicker">🇬🇧 English · main access</p>
+                        <h3 class="doc-title">Petitions to the Holy Rosary to prevent the destruction of humanity</h3>
+                        <p class="doc-note">English version with the same visual priority and entry point.</p>
+                        <div class="doc-actions">
+                            <a class="btn" href="PETITIONS-HOLY-ROSARY.html" target="_blank" rel="noopener">Open document ›</a>
+                            <select class="copy-social-select" id="copy-social-select-en" aria-label="Select the text you want to copy" aria-describedby="copy-social-status-en">
+                                <option value="" selected>Copy for social</option>
+                                <option value="earthquakes">Venezuela &amp; Colombia earthquakes</option>
+                                <option value="layoffs">Sudden job layoffs</option>
+                            </select>
+                        </div>
+                        <p class="copy-social-status" id="copy-social-status-en" role="status" aria-live="polite">Select an option to copy the text.</p>
+                    </article>
+                </div>
+
+                <div class="strip">
+                    <span class="strip-label">Framework</span>
+                    <a href="Fair Technical Assessment Framework.pdf" target="_blank" rel="noopener">Fair Technical Assessment · PDF</a>
+                    <a href="FAIR_TECHNICAL_ASSESSMENT_FRAMEWORK/FAIR_TECHNIAL_ASSESSMENT_FRAMEWORK.html" target="_blank" rel="noopener">HTML version</a>
                 </div>
             </section>
 
-            <section class="content-section" id="christianity-index">
-                <p class="section-eyebrow">✝️ Christianity</p>
-                <h2 class="section-title">Christianity Information System</h2>
-                <p class="section-text">The main landing page now directly indexes the <strong>Christianity Information System</strong> site inside the wider Informática y Buen Gobierno ecosystem.</p>
+            <!-- ================= 03 christianity ================= -->
+            <section class="sec sec--3" id="christianity-index">
+                <div class="sec-head">
+                    <span class="sec-num">03</span>
+                    <div>
+                        <p class="sec-kicker">Christianity</p>
+                        <h2 class="sec-title">Christianity Information System</h2>
+                        <p class="sec-lead">A Christian dashboard for consultation and thematic organization, inside the Informática y Buen Gobierno ecosystem.</p>
+                    </div>
+                </div>
 
-                <div class="cis-index-grid">
-                    <article class="cis-panel">
-                        <p class="cis-kicker">Introduction</p>
-                        <h3 class="cis-title">A Christian dashboard designed for consultation and thematic organization</h3>
-                        <p>On its current front page, <strong>https://www.informaticaybuengobierno.org/christianity/</strong> presents itself as a Christian information system structured around a <strong>main dashboard</strong>, a <strong>thematic search tool</strong>, and a set of modules that make content exploration more organized and more useful than a traditional static page.</p>
-                        <p>The site's visible navigation organizes access to areas such as <strong>Bible</strong>, <strong>Rosary</strong>, <strong>Doctrine</strong>, <strong>Mariology</strong>, <strong>Popes</strong>, <strong>Saints</strong>, <strong>Structure</strong>, and <strong>History</strong>, while also showing a <strong>catalog</strong>-oriented and content-administration approach for exploring Christian information in a systematic way.</p>
-
-                        <div class="cis-link-row">
-                            <a class="action-cta" href="https://www.informaticaybuengobierno.org/christianity/" target="_blank" rel="noopener">Open site &gt;</a>
-                            <a class="cis-inline-link" href="CHRISTIANITY/index.html">📖 View related local index</a>
+                <div class="cis-grid">
+                    <div class="cis-text">
+                        <h3 class="sub">What the site offers</h3>
+                        <p>On its front page, <strong>informaticaybuengobierno.org/christianity/</strong> presents itself as a Christian information system structured around a <strong>main dashboard</strong>, a <strong>thematic search tool</strong> and a set of modules that make content exploration more organized than a traditional static page.</p>
+                        <p>Navigation organizes access to areas such as <strong>Bible</strong>, <strong>Rosary</strong>, <strong>Doctrine</strong>, <strong>Mariology</strong>, <strong>Popes</strong>, <strong>Saints</strong>, <strong>Structure</strong> and <strong>History</strong>, with a catalog-oriented and content-administration approach.</p>
+                        <div class="doc-actions" style="margin-top:0.45rem">
+                            <a class="btn" href="https://www.informaticaybuengobierno.org/christianity/" target="_blank" rel="noopener">Open site ›</a>
+                            <a class="btn" href="CHRISTIANITY/index.html" style="background:#fff;color:var(--s3);border-color:#d9d3ef">📖 Local index</a>
                         </div>
-                    </article>
+                    </div>
 
-                    <aside class="cis-panel">
-                        <p class="cis-kicker">Visible modules</p>
-                        <div class="cis-module-grid">
-                            <div class="cis-module">Dashboard</div>
-                            <div class="cis-module">Search</div>
-                            <div class="cis-module">Bible</div>
-                            <div class="cis-module">Rosary</div>
-                            <div class="cis-module">Doctrine</div>
-                            <div class="cis-module">Mariology</div>
-                            <div class="cis-module">Popes</div>
-                            <div class="cis-module">Saints</div>
-                            <div class="cis-module">Structure</div>
-                            <div class="cis-module">History</div>
-                        </div>
-                        <p class="cis-note">The visible reference also shows system signals such as a general dashboard, an internal catalog, and an administration area.</p>
+                    <aside class="cis-side">
+                        <h3 class="sub">Visible modules</h3>
+                        <ul class="module-chips">
+                            <li>Dashboard</li>
+                            <li>Search</li>
+                            <li>Bible</li>
+                            <li>Rosary</li>
+                            <li>Doctrine</li>
+                            <li>Mariology</li>
+                            <li>Popes</li>
+                            <li>Saints</li>
+                            <li>Structure</li>
+                            <li>History</li>
+                        </ul>
+                        <p class="cis-note">The reference also shows system signals such as a general dashboard, an internal catalog and an administration area.</p>
                     </aside>
                 </div>
             </section>
 
-            <section class="content-section">
-                <p class="section-eyebrow">👩‍🦳 Bilingual reflection</p>
-                <h2 class="section-title">The same core content, now better organized visually</h2>
-                <p class="section-text">The Spanish and English readings remain available, but now live inside a cleaner, more legible section format that is much more aligned with the reference site's card-based structure.</p>
+            <!-- ================= 04 bilingual reflection ================= -->
+            <section class="sec sec--4" id="reflexion">
+                <div class="sec-head">
+                    <span class="sec-num">04</span>
+                    <div>
+                        <p class="sec-kicker">Bilingual reflection</p>
+                        <h2 class="sec-title">The message, in Spanish and English</h2>
+                        <p class="sec-lead">Full readings kept intact and collapsed by default so the index stays short.</p>
+                    </div>
+                </div>
 
-                <div class="reflection-grid">
-                    <article class="message-panel message-panel--es" id="reflexion-es" lang="es">
-                        <p class="message-tag">👩‍⚖️ Spanish</p>
-                        <div class="message-body">
-                            <p><strong>Quien reza el </strong><strong>Santo Rosario </strong><strong>de la </strong><strong>Santísima Virgen María</strong> <strong>todos los días recibe una gracia profunda:</strong> la capacidad de distinguir claramente la Divina Realidad Cristiana de la ilusión <strong>satánica/luciferina</strong> que subyace a casi todos los males que azotan a la humanidad. Esta ilusión es la fuerza oculta tras los conflictos en la sociedad humana, las adicciones, las enfermedades mortales, los divorcios, el hambre, la guerra, el asesinato, las violaciones de los derechos humanos, la erosión de la libertad, la promoción de la ignorancia y la propagación del odio. ⚔️🕊️ <br>
+                <details class="fold" id="reflexion-es" lang="es">
+                    <summary>🇪🇸 Lectura en español · 33 peticiones al Santo Rosario<span class="fold-meta">Open</span></summary>
+                    <div class="fold-body">
+                                                    <p><strong>Quien reza el </strong><strong>Santo Rosario </strong><strong>de la </strong><strong>Santísima Virgen María</strong> <strong>todos los días recibe una gracia profunda:</strong> la capacidad de distinguir claramente la Divina Realidad Cristiana de la ilusión <strong>satánica/luciferina</strong> que subyace a casi todos los males que azotan a la humanidad. Esta ilusión es la fuerza oculta tras los conflictos en la sociedad humana, las adicciones, las enfermedades mortales, los divorcios, el hambre, la guerra, el asesinato, las violaciones de los derechos humanos, la erosión de la libertad, la promoción de la ignorancia y la propagación del odio. ⚔️🕊️ <br>
                             🙏 Mediante el Santo Rosario, se pueden combatir eficazmente los siete pecados capitales, especialmente el más letal de todos: <strong>la soberbia</strong>, que es la raíz de la rebelión contra Dios.<br>
                             📖 Sin embargo, esta misión espiritual no está completa sin leer y comprender plenamente el documento (este preciso documento) <strong>"</strong><strong>33 Peticiones al Santo Rosario</strong><strong>"</strong>, disponible en el siguiente enlace:<br>
                             🔗 <a href="https://mcortesgranados.github.io/PETICIONES-SANTO-ROSARIO.html" target="_new">https://mcortesgranados.github.io/PETICIONES-SANTO-ROSARIO.html</a> <br>
@@ -1009,74 +1083,89 @@
                             💖 Si este llamado sagrado se acoge con sinceridad de corazón, las <strong>bendiciones de Dios se desbordarán</strong>, no solo sobre la persona, sino también sobre su familia, amigos y todos los que la rodean. Estas bendiciones pueden traer <strong>beneficios inconmensurables</strong> a toda la humanidad, ofreciendo <strong>protección y gracia divinas</strong> que pueden evitar su caída espiritual y literal. 🌿🛡️ <br>
                             ⚠️ Pero si esta invitación divina se rechaza —por <strong>indiferencia</strong>, <strong>negligencia</strong> o <strong>desprecio</strong>—, las consecuencias son <strong>graves</strong>. La persona puede perder la <strong>protección maternal de la Santísima Virgen María</strong> y, con ella, el apoyo de las huestes angelicales. Desamparada espiritualmente, se vuelve vulnerable a los engaños y ataques de <strong>Satanás</strong>, el verdadero artífice de casi todos los males de este mundo. 🕳️👿</p>
                             <p>💔 Y al rechazar este llamado, consciente o inconscientemente, esa persona <strong>colaboraria con los planes de </strong><strong>Satanás</strong>, contribuyendo así a la posible condena de innumerables almas en todo el mundo. Esta negligencia podría conducir a la ocurrencia de <strong>TERREMOTOS, ERUPCIONES VOLCÁNICAS, EVENTOS GEOLOGICOS DE GRAN DESTRUCCION</strong> o más grave aún, directa o indirectamente, al estallido de una <strong>TERCERA GUERRA MUNDIAL</strong>, una catástrofe global con consecuencias desastrosas, incluyendo la escalada hasta el uso de <strong>armas nucleares</strong>, que traería <strong>destrucción no solo material</strong>, sino también al <strong>destino espiritual de casi el 90% de la humanidad</strong>.</p>
-                        </div>
-                    </article>
-
-                    <div class="spotlight-column">
-                        <div class="spotlight-card">
-                            <p class="spotlight-emoji">👩‍🦳💗</p>
-                            <img src="rosary_01.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
-                            <p class="spotlight-note">A central visual axis with a softer, more feminine tone, without losing the solemn character of the content.</p>
-                        </div>
-
-                        <a class="directory-card" href="CV_MCG/CV_MCG_ENGLISH_2023.htm" target="_blank" rel="noopener">👩‍💻 CV_MCG_ENGLISH_2023</a>
+                        
                     </div>
+                </details>
 
-                    <article class="message-panel message-panel--en" id="reflexion-en">
-                        <p class="message-tag">👩‍💬 English</p>
-                        <div class="message-body">
-                            <p>Whoever prays the Holy Rosary of the Blessed Virgin Mary every day receives a profound grace: the ability to clearly distinguish the Divine Christian Reality from the Satanic/Luciferian illusion that underlies almost all the evils that plague humanity. This illusion is the hidden force behind conflicts in human society, addictions, deadly diseases, divorce, hunger, war, murder, violations of human rights, the erosion of freedom, the promotion of ignorance, and the spread of hatred. ⚔️🕊️<br>
+                <details class="fold" id="reflexion-en">
+                    <summary>🇬🇧 English reading · 33 petitions to the Holy Rosary<span class="fold-meta">Open</span></summary>
+                    <div class="fold-body">
+                                                    <p>Whoever prays the Holy Rosary of the Blessed Virgin Mary every day receives a profound grace: the ability to clearly distinguish the Divine Christian Reality from the Satanic/Luciferian illusion that underlies almost all the evils that plague humanity. This illusion is the hidden force behind conflicts in human society, addictions, deadly diseases, divorce, hunger, war, murder, violations of human rights, the erosion of freedom, the promotion of ignorance, and the spread of hatred. ⚔️🕊️<br>
                             🙏 Through the Holy Rosary, one can effectively combat the seven deadly sins, especially the most lethal of all: pride, which is the root of rebellion against God. 📖 However, this spiritual mission is not complete without reading and fully understanding the document (this very document) "33 Petitions to the Holy Rosary," available at the following link:</p>
                             <p>🔗 https://mcortesgranados.github.io/PETITIONS-HOLY-ROSARY.html</p>
                             <p>🕯️ As explicitly stated in paragraph 19, page 11, in Petition to the Holy Rosary A, once a person reads this message and its contents, they become spiritually accountable to God. Each soul must then seriously discern whether to accept the daily commitment to pray the Holy Rosary and reflect deeply on the 33 petitions listed in the aforementioned web viewer for the document.</p>
                             <p>💖 If this sacred calling is embraced with sincerity of heart, God's blessings will overflow, not only upon the person, but also upon their family, friends, and all those around them. These blessings can bring immeasurable benefits to all of humanity, offering divine protection and grace that can prevent their spiritual and literal fall. 🌿🛡️<br>
                             ⚠️ But if this divine invitation is rejected—through indifference, negligence, or contempt—the consequences are grave. The person may lose the maternal protection of the Blessed Virgin Mary and, with it, the support of the angelic hosts. Spiritually abandoned, they become vulnerable to the deceptions and attacks of Satan, the true architect of almost all the evils of this world. 🕳️👿<br>
                             💔 And by rejecting this call, consciously or unconsciously, that person would be collaborating with Satan's plans, thus contributing to the possible damnation of countless souls around the world. This negligence could lead to the occurrence of EARTHQUAKES, VOLCANIC ERUPTIONS, GEOLOGICAL EVENTS OF GREAT DESTRUCTION or, even more seriously, directly or indirectly, to the outbreak of a THIRD WORLD WAR, a global catastrophe with disastrous consequences, including the escalation to the use of nuclear weapons, which would bring destruction not only materially, but also to the spiritual destiny of almost 90% of humanity.</p>
-                        </div>
-                    </article>
+                        
+                    </div>
+                </details>
+            </section>
+
+            <!-- ================= 05 directory ================= -->
+            <section class="sec sec--5" id="directorio">
+                <div class="sec-head">
+                    <span class="sec-num">05</span>
+                    <div>
+                        <p class="sec-kicker">Directory</p>
+                        <h2 class="sec-title">All access points</h2>
+                        <p class="sec-lead">Every remaining section and external site, compacted into one readable grid.</p>
+                    </div>
+                </div>
+
+                <div class="dir-grid">
+                    <div class="dir-card">
+                        <a class="dir-name" href="CHRISTIANITY/index.html">📖 Christianity</a>
+                        <span class="dir-sub">Holy Rosary petitions</span>
+                        <span class="dir-sub"><a href="CHRISTIANITY/PETICIONES_SANTO_ROSARIO_MCG/PSR_INDEX.html" target="_blank" rel="noopener">Español ES</a></span>
+                    </div>
+                    <div class="dir-card">
+                        <a class="dir-name" href="CV_MCG/2025/index.html" target="_blank" rel="noopener">📄 CV MCG</a>
+                        <span class="dir-sub">2025</span>
+                        <span class="dir-sub"><a href="CV_MCG/2025/tech_assessments.html" target="_blank" rel="noopener">Assessments</a></span>
+                    </div>
+                    <div class="dir-card">
+                        <a class="dir-name" href="https://mcortesgranados.github.io/IT_KNOWLEDGE_BASE/IT.html" target="_blank" rel="noopener">💻 IT knowledge base</a>
+                        <span class="dir-sub">Technical notes</span>
+                    </div>
+                    <div class="dir-card">
+                        <a class="dir-name" href="LGBTQ+/lgbtq+.html" target="_blank" rel="noopener">🏳️‍🌈 LGBTQ+</a>
+                        <span class="dir-sub">Section</span>
+                    </div>
+                    <div class="dir-card">
+                        <a class="dir-name" href="POETRY/index.html" target="_blank" rel="noopener">📜 Poetry</a>
+                        <span class="dir-sub">Section</span>
+                    </div>
+                    <div class="dir-card">
+                        <a class="dir-name" href="OTHER/OTHER.html" target="_blank" rel="noopener">📂 Other</a>
+                        <span class="dir-sub">Section</span>
+                    </div>
+                    <div class="dir-card">
+                        <a class="dir-name" href="FINCA_RAIZ/index.html">🌱 Finca Raíz</a>
+                        <span class="dir-sub">Project</span>
+                    </div>
+                    <div class="dir-card">
+                        <a class="dir-name" href="NU_SKIN/index.html">🧴 Nu Skin</a>
+                        <span class="dir-sub"><a href="NU_SKIN/productos_nu_skin_imagen.html">Products</a></span>
+                        <span class="dir-sub"><a href="NU_SKIN/PHARMANEX/index.html">Pharmanex</a></span>
+                    </div>
+                    <div class="dir-card">
+                        <a class="dir-name" href="CV_MCG/CV_MCG_ENGLISH_2023.htm" target="_blank" rel="noopener">👩‍💻 CV 2023</a>
+                        <span class="dir-sub">English version</span>
+                    </div>
+                    <div class="dir-card dir-card--muted">
+                        <span class="dir-name">🇨🇴 Colombia</span>
+                        <span class="dir-sub">Section</span>
+                    </div>
                 </div>
             </section>
 
-            <section class="content-section" id="directorio">
-                <p class="section-eyebrow">👩‍🔎 Directory</p>
-                <h2 class="section-title">Remaining access points preserved as cards</h2>
-                <p class="section-text">The remaining links and sections are still available, but they are now presented in a more orderly grid that stays more coherent with the reference visual style.</p>
-
-                <ul class="directory-grid">
-                    <li>
-                        <strong><a href="CHRISTIANITY/index.html">📖 CHRISTIANITY</a></strong>
-                        <ul>
-                            <li>
-                                <strong>🙏 HOLY ROSARY PETITIONS MCG</strong>
-                                <ul>
-                                    <li>🇪🇸 <a href="CHRISTIANITY/PETICIONES_SANTO_ROSARIO_MCG/PSR_INDEX.html" target="_blank" rel="noopener">SPANISH</a></li>
-                                    <li>🇬🇧 ENGLISH</li>
-                                </ul>
-                            </li>
-                        </ul>
-                    </li>
-                    <li>🇨🇴 COLOMBIA</li>
-                    <li>
-                        <strong>📄 CV MCG</strong>
-                        <ul>
-                            <li>📅 <a href="CV_MCG/2025/index.html" target="_blank" rel="noopener">2025</a></li>
-                            <li><a href="CV_MCG/2025/tech_assessments.html" target="_blank" rel="noopener">Technical assessments record</a></li>
-                        </ul>
-                    </li>
-                    <li><a href="https://mcortesgranados.github.io/IT_KNOWLEDGE_BASE/IT.html" target="_blank" rel="noopener">💻 IT KNOWLEDGE BASE</a></li>
-                    <li><a href="LGBTQ+/lgbtq+.html" target="_blank" rel="noopener">🏳️‍🌈 LGBTQ+</a></li>
-                    <li><a href="POETRY/index.html" target="_blank" rel="noopener">📜 POETRY</a></li>
-                    <li><a href="OTHER/OTHER.html" target="_blank" rel="noopener">📂 OTHER</a></li>
-                    <li><a href="FINCA_RAIZ/index.html">FINCA RAIZ</a></li>
-                    <li><a href="NU_SKIN/index.html">NU_SKIN</a> - <a href="NU_SKIN/productos_nu_skin_imagen.html">Products from the image</a> - <a href="NU_SKIN/PHARMANEX/index.html">PHARMANEX</a></li>
-                </ul>
-
-                <p class="micro-link"><a href="CV_MCG/CV_MCG_ENGLISH_2023.htm" target="_blank" rel="noopener">.</a></p>
-            </section>
+            <p class="foot">© 2026 Manuela Cortés Granados · informaticaybuengobierno.org</p>
         </main>
     </div>
+
     <script>
-        (function () {
+(function () {
             const LINKEDIN_COMMENT_LIMIT = 1250;
             const SUPPORT_VEEDURIA_URL = "https://mcortesgranados.github.io/PETICIONES-SANTO-ROSARIO.html";
             function fitLinkedInComment(message, label, url) {
@@ -1271,8 +1360,45 @@
                 }
             });
         }());
+        (function () {
+            Array.prototype.forEach.call(document.querySelectorAll('details.fold'), function (fold) {
+                var label = fold.querySelector(':scope > summary .fold-meta');
+                if (!label) { return; }
+                function sync() { label.textContent = fold.open ? 'Close' : 'Open'; }
+                fold.addEventListener('toggle', sync);
+                sync();
+            });
+
+            function openFromHash() {
+                var id = (window.location.hash || '').replace('#', '');
+                if (!id) { return; }
+                var target = document.getElementById(id);
+                if (target && target.tagName === 'DETAILS') { target.open = true; }
+            }
+            openFromHash();
+            window.addEventListener('hashchange', openFromHash);
+        }());
+
+        (function () {
+            var links = Array.prototype.slice.call(document.querySelectorAll('.rail-nav a[data-nav]'));
+            if (!links.length || !('IntersectionObserver' in window)) { return; }
+            var map = {};
+            links.forEach(function (link) { map[link.getAttribute('data-nav')] = link; });
+            var sections = Object.keys(map).map(function (id) { return document.getElementById(id); }).filter(Boolean);
+            var observer = new IntersectionObserver(function (entries) {
+                entries.forEach(function (entry) {
+                    if (!entry.isIntersecting) { return; }
+                    links.forEach(function (link) { link.classList.remove('is-active'); });
+                    var active = map[entry.target.id];
+                    if (active) { active.classList.add('is-active'); }
+                });
+            }, { rootMargin: '-20% 0px -65% 0px', threshold: 0 });
+            sections.forEach(function (section) { observer.observe(section); });
+        }());
+
     </script>
-    <!-- GitHub Pages rebuild trigger: 2026-07-08 -->
-<script src="/veeduria-support-banner.js" data-veeduria-support="1"></script>
+
+    <!-- GitHub Pages rebuild trigger: 2026-11-28 -->
+    <script src="/veeduria-support-banner.js" data-veeduria-support="1"></script>
 </body>
 </html>
